@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ccigwar5cjbyi"
+path="res://.godot/imported/sneaky piano.ogg-28b1b286db5503661aa3c3f586a777fe.oggvorbisstr"
+
+[deps]
+
+source_file="res://Scenes/sneaky piano.ogg"
+dest_files=["res://.godot/imported/sneaky piano.ogg-28b1b286db5503661aa3c3f586a777fe.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

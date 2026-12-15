@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://df8lnlhi4aykf"]
+
+[ext_resource type="Script" uid="uid://km63atjf6o6m" path="res://Scripts/end.gd" id="1_0a34t"]
+[ext_resource type="Texture2D" uid="uid://i1wn6uhmv4c7" path="res://sprites/pixil-frame-0(12).png" id="2_n6eii"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kinrr"]
+atlas = ExtResource("2_n6eii")
+region = Rect2(15.983627, 23.863983, 24.080261, 10.405052)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o8s4a"]
+size = Vector2(24, 10)
+
+[node name="Area2D" type="Area2D" unique_id=98222183]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_0a34t")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1885365828]
+position = Vector2(5, 2)
+texture = SubResource("AtlasTexture_kinrr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1559766664]
+position = Vector2(5, 2)
+shape = SubResource("RectangleShape2D_o8s4a")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

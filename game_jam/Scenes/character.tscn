@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cnh7cbfbwh01n"]
+
+[ext_resource type="Script" uid="uid://bbodbyitnqbi1" path="res://Scripts/character_body_2d.gd" id="1_pjt0s"]
+[ext_resource type="Texture2D" uid="uid://m62enf75wmf5" path="res://sprites/character.png" id="2_pjt0s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjt0s"]
+atlas = ExtResource("2_pjt0s")
+region = Rect2(16, 40, 13, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfnr8"]
+atlas = ExtResource("2_pjt0s")
+region = Rect2(29, 40, 13, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wa5vi"]
+atlas = ExtResource("2_pjt0s")
+region = Rect2(16, 40, 13, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_px5sl"]
+atlas = ExtResource("2_pjt0s")
+region = Rect2(42, 40, 13, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3ugp1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjt0s")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfnr8")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wa5vi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfnr8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_px5sl")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 11.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_c5vyv"]
+radius = 5.0
+height = 16.0
+
+[node name="character" type="CharacterBody2D" unique_id=1784914872]
+collision_layer = 2
+script = ExtResource("1_pjt0s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1722418257]
+z_index = 4
+position = Vector2(-3.7252903e-09, -9.000001)
+rotation = 0.0045204256
+sprite_frames = SubResource("SpriteFrames_3ugp1")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=362169401]
+position = Vector2(-1, -8)
+shape = SubResource("CapsuleShape2D_c5vyv")

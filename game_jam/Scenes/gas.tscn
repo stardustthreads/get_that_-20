@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cejwjrxijk803"]
+
+[ext_resource type="Texture2D" uid="uid://drt7g7yfsi03k" path="res://sprites/pixil-frame-0(9).png" id="1_uchcu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uchcu"]
+size = Vector2(36, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ymnsf"]
+atlas = ExtResource("1_uchcu")
+region = Rect2(25, 15, 36, 15)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o8s4a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ymnsf")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" unique_id=351865090]
+position = Vector2(-3, 23)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1744193095]
+position = Vector2(4, -31)
+shape = SubResource("RectangleShape2D_uchcu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=205123268]
+position = Vector2(4, -31)
+scale = Vector2(1, 1.0333333)
+sprite_frames = SubResource("SpriteFrames_o8s4a")

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cpjne3jppe4ib"]
+
+[ext_resource type="Script" uid="uid://3478b7j5fxs8" path="res://Scripts/EnergyDrink.gd" id="1_k48te"]
+[ext_resource type="Texture2D" uid="uid://bw8wg1js0uimw" path="res://sprites/pixil-frame-0(7).png" id="1_srvva"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o8s4a"]
+radius = 13.743686
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ro411"]
+atlas = ExtResource("1_srvva")
+region = Rect2(2, 2, 17, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ctqep"]
+atlas = ExtResource("1_srvva")
+region = Rect2(20, 2, 17, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_madok"]
+atlas = ExtResource("1_srvva")
+region = Rect2(38, 2, 17, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tmgxh"]
+atlas = ExtResource("1_srvva")
+region = Rect2(56, 2, 17, 27)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o8s4a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ro411")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ctqep")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_madok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tmgxh")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.0
+}]
+
+[node name="EnergyDrink" type="Area2D" unique_id=1682345614]
+collision_mask = 2
+script = ExtResource("1_k48te")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2095055693]
+scale = Vector2(0.3, 0.3)
+shape = SubResource("CircleShape2D_o8s4a")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=28164632]
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_o8s4a")
+autoplay = "default"
+frame_progress = 0.1299631
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
